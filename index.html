@@ -1,87 +1,234 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AR Artifact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
   <script type="module"
     src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
   <style>
-    body { font-family: sans-serif; margin: 0; background: #f5f5f5; color: #222; }
-    model-viewer { width: 100%; height: 55vh; background: #ddd; }
-    .info { padding: 16px; }
-    h1 { margin: 0 0 8px; }
-    p { margin: 6px 0; font-size: 1.05rem; }
-    .btns { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px; }
-    button { font-size: 1.05rem; padding: 14px; border: 0; border-radius: 10px; background: #1a73e8; color: #fff; }
-    button.alt { background: #444; }
-    #msg { margin: 0 16px; padding: 10px 12px; background: #fff3cd; border-radius: 8px; display: none; }
-    #inapp { display: none; background: #ffe0e0; padding: 10px 14px; font-size: 0.95rem; }
+    :root {
+      --night: #10282b;
+      --night-2: #1b4a47;
+      --sheet: #f1f7f5;
+      --ink: #14231f;
+      --saffron: #f4a63a;
+      --mint: #cdefe8;
+      --teal: #2ba59a;
+      --blush: #fadce7;
+      --rose: #d6477e;
+      --sun: #ffe9c2;
+      --gold: #f6cf86;
+      --display: "Rozha One", Georgia, "Times New Roman", serif;
+      --sans: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { min-height: 100vh; display: flex; flex-direction: column;
+           font-family: var(--sans); color: var(--ink); background: var(--night); }
+
+    /* ---------- stage: model + spinning flame ring + sparkles ---------- */
+    #viewerWrap { display: flex; flex-direction: column; flex: 1; }
+    .stage { position: relative; height: 56vh; min-height: 340px; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, var(--night-2) 0%, var(--night) 72%); }
+    .ring { position: absolute; left: 50%; top: 47%; width: min(90vw, 470px);
+            transform: translate(-50%, -50%); opacity: .6; pointer-events: none;
+            animation: spin 90s linear infinite; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .spark { position: absolute; width: 18px; height: 18px; pointer-events: none;
+             fill: var(--gold); animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6) rotate(0); }
+                         50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+    model-viewer { position: relative; z-index: 1; width: 100%; height: 100%;
+                   --poster-color: transparent; background: transparent; }
+    .hint { position: absolute; z-index: 3; left: 50%; bottom: 40px; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 8px; white-space: nowrap;
+            background: #fff; color: var(--ink); font-weight: 800; font-size: .85rem;
+            padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--saffron); transition: opacity .4s; pointer-events: none; }
+    .hint svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2;
+                stroke-linecap: round; stroke-linejoin: round; }
+    .hint.gone { opacity: 0; }
+
+    /* ---------- the label sheet with garland edge ---------- */
+    .sheet { position: relative; z-index: 2; flex: 1; margin-top: -4px;
+             background: var(--sheet);
+             padding: 30px 20px calc(30px + env(safe-area-inset-bottom, 0px)); }
+    .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px;
+      background: radial-gradient(circle at 13px 14px, var(--sheet) 12px, transparent 13px) 0 0 / 26px 14px repeat-x; }
+    .sheet-inner { max-width: 560px; margin: 0 auto; }
+
+    h1 { margin: 0; font-family: var(--display); font-weight: 400;
+         font-size: clamp(1.9rem, 8.2vw, 2.6rem); line-height: 1.08; color: var(--night); }
+    .orn { display: block; margin: 14px 0 18px; width: 200px; height: 18px; }
+
+    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .card { display: flex; gap: 14px; align-items: center; padding: 14px 16px;
+            border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); }
+    .card.age   { background: var(--sun);   transform: rotate(-.8deg); }
+    .card.found { background: var(--mint);  transform: rotate(.6deg); }
+    .card.kept  { background: var(--blush); transform: rotate(-.5deg); }
+    .ico { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+           border: 2.5px solid var(--ink); }
+    .age .ico { background: var(--saffron); } .found .ico { background: var(--teal); } .kept .ico { background: var(--rose); }
+    .ico svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.2;
+               stroke-linecap: round; stroke-linejoin: round; }
+    .age .ico svg { stroke: var(--ink); }
+    .label { display: block; font-size: .85rem; font-weight: 800; color: rgba(20,35,31,.65); }
+    .value { display: block; margin-top: 2px; font-size: 1.2rem; line-height: 1.25; font-weight: 800; }
+
+    .btns { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    button { display: flex; align-items: center; justify-content: center; gap: 10px;
+             font: 800 1.02rem var(--sans); padding: 15px 18px; border-radius: 16px; cursor: pointer;
+             color: var(--ink); background: var(--saffron); border: 2.5px solid var(--ink);
+             box-shadow: 4px 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+    button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    button.alt { background: #fff; }
+    button svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2;
+                 stroke-linecap: round; stroke-linejoin: round; }
+    button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .note { margin: -6px 4px 0; font-size: .85rem; font-weight: 600; color: rgba(20,35,31,.7); display: none; }
+    #msg { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 14px;
+           background: var(--sun); border: 2px solid var(--ink); font-size: .95rem; line-height: 1.4; font-weight: 600; }
+    #inapp { display: none; background: var(--sun); padding: 12px 18px; font-size: .95rem;
+             line-height: 1.4; font-weight: 600; border-bottom: 2px solid var(--ink); }
+    #inapp button { margin-top: 8px; padding: 8px 14px; font-size: .9rem; display: inline-flex; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* ---------- camera (paper marker) mode ---------- */
     #markerWrap { display: none; }
-    #markerInfo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99999;
-      background: rgba(0,0,0,0.75); color: #fff; padding: 14px 18px; }
-    #markerInfo h2 { margin: 0 0 6px; } #markerInfo p { margin: 3px 0; font-size: 1rem; }
-    #back { position: fixed; top: 12px; right: 12px; z-index: 99999; background: #fff; color: #222;
-      padding: 8px 12px; font-size: 0.95rem; }
-    #hint { position: fixed; top: 14px; left: 12px; right: 90px; z-index: 99999; color: #fff;
-      text-shadow: 0 1px 3px #000; font-size: 14px; }
+    #markerInfo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99999; color: #fff;
+      background: rgba(16,40,43,.93); border-top: 3px solid var(--saffron);
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+    #markerInfo h2 { margin: 0 0 10px; font: 400 1.6rem/1.1 var(--display); color: var(--gold); }
+    #markerInfo .facts { gap: 8px; }
+    #markerInfo .card { padding: 6px 10px; gap: 10px; border: 0; box-shadow: none; transform: none;
+                        background: rgba(255,255,255,.1); border-radius: 12px; }
+    #markerInfo .ico { width: 32px; height: 32px; border-width: 2px; }
+    #markerInfo .ico svg { width: 17px; height: 17px; }
+    #markerInfo .label { display: none; }
+    #markerInfo .value { margin: 0; font-size: .98rem; font-weight: 700; }
+    #back { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 99999;
+            padding: 9px 14px; font-size: .9rem; background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+    #hint2 { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 14px; right: 110px; z-index: 99999;
+             color: #fff; font-weight: 700; font-size: .92rem; line-height: 1.3; text-shadow: 0 1px 4px #000; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring, .spark { animation: none; } .spark { opacity: .6; }
+    }
   </style>
 </head>
 <body>
   <div id="inapp">This page is open inside another app, so the camera may be blocked.
-    Copy the link and open it in <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).
-    <button id="copy" style="margin-top:8px;padding:8px 12px;">Copy link</button></div>
+    Copy the link and open it in Chrome (Android) or Safari (iPhone).
+    <br><button id="copy">Copy link</button></div>
 
   <div id="viewerWrap">
-    <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="1" loading="eager" ar-placement="floor"
-      ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"></model-viewer>
-    <div class="info" id="info">Loading…</div>
-    <div id="msg"></div>
-    <div class="btns">
-      <button id="roomBtn">View in my room (AR)</button>
-      <button id="markerBtn" class="alt">Place on paper marker</button>
+    <div class="stage">
+      <svg class="ring" id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <svg class="spark" style="left:12%;top:16%;animation-delay:0s" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>
+      <svg class="spark" style="right:14%;top:12%;width:12px;height:12px;animation-delay:1.1s" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>
+      <svg class="spark" style="right:9%;top:48%;animation-delay:2s" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>
+      <svg class="spark" style="left:8%;top:58%;width:12px;height:12px;animation-delay:.6s" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>
+      <svg class="spark" style="left:30%;top:6%;width:10px;height:10px;animation-delay:1.6s" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>
+      <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="1" loading="eager"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+        alt="3D model of the artifact"></model-viewer>
+      <div class="hint" id="hint">
+        <svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0 0V4a1.5 1.5 0 0 1 3 0v6m0 0V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L9 14"/></svg>
+        Drag to spin it
+      </div>
     </div>
+    <section class="sheet">
+      <div class="sheet-inner">
+        <div id="info">Loading…</div>
+        <div id="msg" role="status"></div>
+        <div class="btns">
+          <button id="roomBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+            View in my room (AR)</button>
+          <button id="markerBtn" class="alt">
+            <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>
+            Place on paper marker</button>
+          <p class="note" id="iosNote">Fastest on iPhone: no floor scanning, it appears right on the paper.</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div id="markerWrap">
-    <div id="hint">Point the camera at the black square with the QR code on the paper</div>
-    <button id="back">← Back</button>
+    <div id="hint2">Point the camera at the black square with the QR code on the paper</div>
+    <button id="back">Back</button>
     <div id="markerInfo"></div>
   </div>
 
   <script>
     const id = new URLSearchParams(location.search).get("id") || "nataraja";
     const $ = s => document.getElementById(s);
-    // iPhone/iPad: room AR needs Apple's floor scan, so put the marker button first
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-if (isIOS) {
-  const btns = document.querySelector(".btns");
-  $("markerBtn").classList.remove("alt");
-  $("roomBtn").classList.add("alt");
-  btns.insertBefore($("markerBtn"), $("roomBtn"));
-}
     let item = null;
+
+    /* flame ring (prabhamandala) behind the model */
+    (function () {
+      let flames = "";
+      for (let i = 0; i < 48; i++)
+        flames += `<path d="M0,-84 C5,-92 5,-100 0,-108 C-5,-100 -5,-92 0,-84Z" transform="rotate(${i * 7.5})"/>`;
+      $("ring").innerHTML = `<g transform="translate(100 100)" fill="none" stroke="#f6cf86" stroke-width="0.9">
+        <circle r="82"/><circle r="78" stroke-opacity=".5"/>
+        <g fill="#f4a63a" fill-opacity=".35" stroke-width=".6" transform="scale(.9)">${flames}</g></g>`;
+    })();
+
+    const ICONS = {
+      age:   '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M10 18h4"/>',
+      found: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+      kept:  '<path d="M3 9l9-5 9 5H3zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>'
+    };
+    function fact(key, label, value) {
+      return `<li class="card ${key}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[key]}</svg></span>
+        <span><span class="label">${label}</span><span class="value">${value}</span></span></li>`;
+    }
+    function facts(it) {
+      return `<ul class="facts">${fact("age","How old is it?",it.age)}${fact("found","Where was it found?",it.found)}${fact("kept","Where does it live now?",it.kept)}</ul>`;
+    }
+    const ORN = `<svg class="orn" viewBox="0 0 200 18" aria-hidden="true">
+      <path d="M0 9h74M126 9h74" stroke="#10282b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M100 1l8 8-8 8-8-8z" fill="#f4a63a" stroke="#10282b" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="82" cy="9" r="3.2" fill="#2ba59a" stroke="#10282b" stroke-width="1.6"/>
+      <circle cx="118" cy="9" r="3.2" fill="#d6477e" stroke="#10282b" stroke-width="1.6"/></svg>`;
+
+    // iPhone/iPad: room AR needs Apple's floor scan, so promote the paper marker
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      const btns = document.querySelector(".btns");
+      $("markerBtn").classList.remove("alt");
+      $("roomBtn").classList.add("alt");
+      btns.insertBefore($("markerBtn"), $("roomBtn"));
+      btns.insertBefore($("iosNote"), $("roomBtn"));
+      $("iosNote").style.display = "block";
+    }
 
     // Warn if opened inside an in-app browser
     if (/FBAN|FBAV|Instagram|WhatsApp|Snapchat|Line\/|MicroMessenger|Telegram/i.test(navigator.userAgent)) {
       $("inapp").style.display = "block";
       $("copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href); $("copy").textContent = "Copied"; };
     }
-
     function showMsg(t) { $("msg").textContent = t; $("msg").style.display = "block"; }
+
+    // hide the "drag to spin" hint once the visitor touches the model
+    $("mv").addEventListener("camera-change", e => {
+      if (e.detail && e.detail.source === "user-interaction") $("hint").classList.add("gone");
+    });
 
     fetch("data.json").then(r => r.json()).then(data => {
       item = data[id];
       if (!item) { $("info").textContent = "Item not found."; return; }
       document.title = item.name;
       $("mv").src = item.model;
-      const html = `<h1>${item.name}</h1>
-        <p><b>Age:</b> ${item.age}</p>
-        <p><b>Found at:</b> ${item.found}</p>
-        <p><b>Kept at:</b> ${item.kept}</p>`;
-      $("info").innerHTML = html;
-      $("markerInfo").innerHTML = html.replace("<h1>", "<h2>").replace("</h1>", "</h2>");
+      if (item.usdz) $("mv").setAttribute("ios-src", item.usdz);  // optional pre-made iPhone file
+      $("info").innerHTML = `<h1>${item.name}</h1>${ORN}${facts(item)}`;
+      $("markerInfo").innerHTML = `<h2>${item.name}</h2>${facts(item)}`;
     }).catch(() => { $("info").textContent = "Could not load details. Please reload."; });
 
     // Room AR (works on ARCore Android and iPhone)
@@ -102,18 +249,20 @@ if (isIOS) {
     }
     $("markerBtn").onclick = async () => {
       if (!item) return;
-      $("markerBtn").textContent = "Starting camera…";
+      const label = $("markerBtn").lastChild;
+      $("markerBtn").lastChild.textContent = "Starting camera…";
       try {
         await loadScript("https://aframe.io/releases/1.4.2/aframe.min.js");
         await loadScript("https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.min.js");
       } catch (e) {
-        $("markerBtn").textContent = "Place on paper marker";
+        label.textContent = "Place on paper marker";
         showMsg("Could not load the marker AR library. Check your internet and try again.");
         return;
       }
       $("viewerWrap").style.display = "none";
       $("inapp").style.display = "none";
       $("markerWrap").style.display = "block";
+      document.body.style.background = "transparent";
       const scene = document.createElement("div");
       scene.innerHTML = `
         <a-scene embedded vr-mode-ui="enabled: false"
