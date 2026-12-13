@@ -35,7 +35,7 @@
     "didyouknow": "The sculpture creates a sense of continuous movement while maintaining an extraordinary sense of balance.",
     "modelLabel": "Digital representation of a bronze Nataraja.",
     "journey": "Explore how archaeological bronze objects are recovered and preserved.",
-    "model": "models/nataraja.glb",
+    "model": "nataraja.glb",
     "scale": "0.8 0.8 0.8",
     "marker": "marker.patt"
   }
