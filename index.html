@@ -97,6 +97,15 @@
              line-height: 1.35; border-bottom: 1px solid var(--brass); }
     #inapp button { margin-top: 8px; padding: 7px 14px; font-size: .95rem; display: inline-flex; }
 
+        .story { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 16px;
+             text-decoration: none; color: var(--ink); background: rgba(169,128,63,.12);
+             border: 1px dashed var(--leather); border-radius: 12px; }
+    .story svg { flex: none; width: 34px; height: 34px; fill: none; stroke: var(--leather);
+                 stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .story b { display: block; font: 700 1.2rem var(--text); color: var(--umber-700); }
+    .story em { display: block; margin-top: 1px; font: italic 400 1rem/1.25 var(--display); color: var(--sepia); }
+    .story:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
     /* ---------- camera (paper marker) mode ---------- */
     #markerWrap { display: none; }
     #markerInfo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99999; color: var(--parchment);
@@ -144,6 +153,18 @@
             Place on paper marker</button>
           <p class="note" id="iosNote">Fastest on iPhone: no floor scanning, it appears right on the paper.</p>
         </div>
+                  <p class="note" id="iosNote">Fastest on iPhone: no floor scanning, it appears right on the paper.</p>
+        </div>
+
+        <a class="story" href="https://discovery-to-display-sm26.nift-4043.chatgpt.site/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+          <div>
+            <b>From dig to display</b>
+            <em>Play the game: how artifacts are excavated and reach the museum</em>
+          </div>
+        </a>
+      </div>
+    </section>
       </div>
     </section>
   </div>
