@@ -1,10 +1,41 @@
 {
   "nataraja": {
-    "name": "Shiva Nataraja (Bronze)",
-    "age": "EDIT: e.g. approx. 900 years old",
-    "found": "EDIT: place where it was found",
-    "kept": "EDIT: museum / room where it is kept",
-    "model": "nataraja.glb",
+    "name": "Nataraja",
+    "category": "Land Finds",
+    "subtitle": "Shiva as the Lord of Dance",
+    "age": "1100–1200 CE",
+    "found": "Tamil Nadu, India",
+    "kept": "National Museum, New Delhi",
+    "facts": [
+      [
+        "Material",
+        "Bronze"
+      ],
+      [
+        "Object type",
+        "Religious sculpture"
+      ]
+    ],
+    "about": "Nataraja depicts Shiva performing the cosmic dance within a circular ring of flames. The sculpture captures the continuous cycle of creation, preservation and destruction through its gestures, posture and symbolic elements. Its balanced composition brings together movement, spirituality and artistic craftsmanship.",
+    "features": [
+      [
+        "Prabhamandala — Ring of flames",
+        "The cosmic cycle of existence"
+      ],
+      [
+        "Damaru — Drum",
+        "Creation and primordial sound"
+      ],
+      [
+        "Agni — Flame",
+        "Destruction and transformation"
+      ]
+    ],
+    "significance": "The sculpture translates complex philosophical ideas into a single dynamic human form, making it a remarkable example of Indian sculptural tradition.",
+    "didyouknow": "The sculpture creates a sense of continuous movement while maintaining an extraordinary sense of balance.",
+    "modelLabel": "Digital representation of a bronze Nataraja.",
+    "journey": "Explore how archaeological bronze objects are recovered and preserved.",
+    "model": "models/nataraja.glb",
     "scale": "0.8 0.8 0.8",
     "marker": "marker.patt"
   }
