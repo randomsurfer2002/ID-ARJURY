@@ -52,6 +52,15 @@
   <script>
     const id = new URLSearchParams(location.search).get("id") || "nataraja";
     const $ = s => document.getElementById(s);
+    // iPhone/iPad: room AR needs Apple's floor scan, so put the marker button first
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (isIOS) {
+  const btns = document.querySelector(".btns");
+  $("markerBtn").classList.remove("alt");
+  $("roomBtn").classList.add("alt");
+  btns.insertBefore($("markerBtn"), $("roomBtn"));
+}
     let item = null;
 
     // Warn if opened inside an in-app browser
