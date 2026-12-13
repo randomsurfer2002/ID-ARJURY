@@ -4,7 +4,7 @@
     "age": "EDIT: e.g. approx. 900 years old",
     "found": "EDIT: place where it was found",
     "kept": "EDIT: museum / room where it is kept",
-    "model": "models/nataraja.glb",
+    "model": "nataraja.glb",
     "scale": "0.8 0.8 0.8",
     "marker": "marker.patt"
   }
